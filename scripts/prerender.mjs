@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { render } from '../dist-ssr/entry-server.js'
 import { seoPages, siteUrl } from '../src/data/seo.js'
 import { services } from '../src/data/content.js'
+import { instagramUrl } from '../src/data/contact.js'
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const template = await readFile('dist/index.html', 'utf8')
@@ -13,6 +14,7 @@ const organization = {
   url: `${siteUrl}/`,
   logo: `${siteUrl}/brand/logo-completo.png`,
   telephone: '+55-11-93304-3152',
+  sameAs: [instagramUrl],
   description: seoPages['/'].description,
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Serviços de desenvolvimento de software',
