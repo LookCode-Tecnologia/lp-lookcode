@@ -82,7 +82,7 @@ Projeto Look Code: ISC. Os componentes adaptados de Nexus Studio estão sujeitos
 
 ## SEO e publicação
 
-`npm run build` gera em `dist/` HTML completo das três rotas, depois executa a validação de SEO. O conteúdo principal e as respostas do FAQ estão no HTML sem depender de JavaScript; o React hidrata a página para habilitar as animações. O FAQ usa elementos HTML nativos e funciona mesmo sem JavaScript.
+`npm run build` gera em `dist/` HTML completo das sete rotas, depois executa a validação de SEO. O conteúdo principal e as respostas do FAQ estão no HTML sem depender de JavaScript; o React hidrata a página para habilitar as animações. O FAQ usa elementos HTML nativos e funciona mesmo sem JavaScript.
 
 - `src/data/seo.js`: domínio canônico, títulos e descrições por página.
 - `scripts/prerender.mjs`: HTML estático, metadados Open Graph/Twitter, dados estruturados de organização e catálogo de serviços, `robots.txt`, `sitemap.xml` e `CNAME`.
@@ -98,3 +98,22 @@ Após publicar:
 4. Confirme redirecionamentos permanentes de HTTP e do domínio sem `www` para HTTPS com `www`.
 
 Avaliação inicial: havia título, descrição e idioma, mas o HTML inicial não continha o conteúdo da página; faltavam sitemap, robots.txt, canonical, metadados sociais e dados estruturados. As melhorias técnicas foram implementadas localmente. Posições e tráfego não foram medidos: isso exige dados do Search Console. Para ampliar o alcance, próximos conteúdos devem responder a dúvidas reais de clientes sobre sistemas sob medida, integração de pagamentos, aplicativos, IA, logística e telecom, com exemplos verificáveis e páginas específicas para cada serviço. Não há garantia de indexação ou posicionamento.
+
+## Automação de processos com IA
+
+A rota `/automacao-de-processos-com-ia` apresenta a oferta de automação operacional com IA, um cenário ilustrativo de recebimento e organização de solicitações, etapas de implementação, FAQ e contato contextual pelo WhatsApp. O exemplo não representa resultados medidos de cliente. O conteúdo compartilhado do fluxo e FAQ fica em `src/data/automation.js`.
+
+A página está ligada aos serviços, ao conteúdo e ao rodapé da home. Os serviços seguem a prioridade IA, sistemas sob medida, aplicativos e integração de pagamentos. A rota participa da pré-renderização, dos metadados e do sitemap, com verificações em `npm run check:seo`. Para publicar pelo GitHub Pages, gere novamente `docs/` com `npm run prepare:pages` e envie as mudanças conforme o fluxo de publicação.
+
+## Páginas comerciais
+
+As quatro ofertas prioritárias têm páginas próprias, com conteúdo, exemplos ilustrativos, FAQ, contato contextual e metadados distintos:
+
+- `/automacao-de-processos-com-ia`
+- `/desenvolvimento-de-sistemas`
+- `/desenvolvimento-de-aplicativos`
+- `/integracao-de-pagamentos`
+
+`src/data/servicePages.js` centraliza o conteúdo comercial e os metadados. `src/pages/ServicePage.jsx` compartilha a estrutura visual acessível das páginas. As rotas e os metadados são derivados desse catálogo para manter a publicação consistente. O fluxo e FAQ de IA continuam em `src/data/automation.js`.
+
+Os cartões de serviços e o rodapé apontam para essas páginas. Cada página também oferece links para as demais soluções. Todas entram no HTML estático e no sitemap; os checks validam as sete rotas, conteúdo de FAQ, exemplos e links entre serviços. Os cenários são exemplos de aplicação, sem métricas ou depoimentos atribuídos a clientes.

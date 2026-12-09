@@ -1,8 +1,9 @@
+import { automationPath } from '../../data/automation'
 import ScrollReveal from '../ui/ScrollReveal'
 
 export default function BlogPreview() {
   const posts = [
-    { title: 'Como transformar uma ideia em um produto digital', cat: 'Produto digital', readTime: 'Estratégia', date: '01' },
+    { title: 'Menos tarefas manuais. Mais tempo para o que importa.', cat: 'Automação com IA', readTime: 'Operação', date: '01', href: automationPath },
     { title: 'Integrações que simplificam sua operação', cat: 'Integrações', readTime: 'Engenharia', date: '02' },
     { title: 'Aplicativos que aproximam seu negócio dos clientes', cat: 'Mobile', readTime: 'Experiência', date: '03' }
   ]
@@ -24,7 +25,7 @@ export default function BlogPreview() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {posts.map((post, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <a aria-label="Conversar com a Look Code" href="https://wa.me/5511933043152" target="_blank" rel="noopener noreferrer" className="block bg-surface-800 border border-foreground/5 p-8 h-full group transition-all duration-500 hover:border-signal/30 hover:-translate-y-2 hover:bg-surface-800/80 relative overflow-hidden" data-cursor="hover">
+              <a aria-label={post.href ? post.title : `Conversar sobre: ${post.title}`} href={post.href || "https://wa.me/5511933043152"} target={post.href ? undefined : "_blank"} rel={post.href ? undefined : "noopener noreferrer"} className="block bg-surface-800 border border-foreground/5 p-8 h-full group transition-all duration-500 hover:border-signal/30 hover:-translate-y-2 hover:bg-surface-800/80 relative overflow-hidden" data-cursor="hover">
                 <div className="absolute inset-0 bg-gradient-to-t from-signal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
                 <div className="relative z-10 flex flex-col h-full">

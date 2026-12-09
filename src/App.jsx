@@ -1,3 +1,5 @@
+import ServicePage from './pages/ServicePage'
+import { servicePages } from './data/servicePages'
 import PageMetadata from './components/PageMetadata'
 import { Routes, Route } from 'react-router-dom'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -57,4 +59,18 @@ function HomePage() {
   )
 }
 
-export default function App() { return <><PageMetadata /><Routes><Route path="/" element={<HomePage />} /><Route path="/privacy-policy" element={<PrivacyPolicy />} /><Route path="/terms-of-service" element={<TermsOfService />} /></Routes></> }
+export default function App() {
+  return (
+    <>
+      <PageMetadata />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        {servicePages.map(service => (
+          <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />
+        ))}
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
+      </Routes>
+    </>
+  )
+}

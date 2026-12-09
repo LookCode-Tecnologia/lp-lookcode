@@ -23,9 +23,9 @@ export default function ServicesGrid() {
 
             return (
               <a
-                href={getContactUrl(`Olá! Tenho interesse em ${service.title.toLowerCase()}. Gostaria de conversar sobre minha operação.`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={service.href || getContactUrl(`Olá! Tenho interesse em ${service.title.toLowerCase()}. Gostaria de conversar sobre minha operação.`)}
+                target={service.href ? undefined : "_blank"}
+                rel={service.href ? undefined : "noopener noreferrer"}
                 key={service.id}
                 className={`${service.span} bg-surface-800 border border-foreground/5 p-8 relative overflow-hidden group hover:border-signal/40 transition-colors duration-300 hover:bg-surface-800/80 flex flex-col justify-between`}
                 data-cursor="hover"
@@ -59,7 +59,7 @@ export default function ServicesGrid() {
 
                 {/* Hover arrow slide-in */}
                 <div className="absolute right-8 bottom-8 flex items-center gap-2 text-signal font-mono text-sm translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 transition-all duration-300">
-                  <span className="hidden sm:inline">Conversar sobre a solução</span> &rarr;
+                  <span className="hidden sm:inline">{service.href ? 'Conhecer a solução' : 'Conversar sobre a solução'}</span> &rarr;
                 </div>
               </a>
             )

@@ -1,9 +1,12 @@
+import { servicePages } from './servicePages.js'
+
 export const siteUrl = 'https://www.lookcode.com.br'
 export const seoPages = {
   '/': {
     title: 'Look Code | Desenvolvimento de Software Sob Medida',
     description: 'Desenvolvimento de sistemas, aplicativos e soluções com IA. Integre pagamentos, logística e telecom com a Look Code. Converse sobre seu projeto.',
   },
+  ...Object.fromEntries(servicePages.map(service => [service.path, service.seo])),
   '/privacy-policy': {
     title: 'Política de Privacidade | Look Code',
     description: 'Saiba como a Look Code trata informações de contato, utiliza dados e atende solicitações sobre privacidade.',

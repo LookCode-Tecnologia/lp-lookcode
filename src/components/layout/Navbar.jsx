@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from 'motion/react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
@@ -7,6 +8,7 @@ import { contactUrl } from '../../data/contact'
 
 const links = [['Produtos', 'products'], ['Soluções', 'work'], ['Serviços', 'services'], ['Processo', 'process'], ['Sobre', 'team'], ['Conteúdo', 'blog'], ['Contato', 'contact']]
 export default function Navbar() {
+  const homePrefix = useLocation().pathname === '/' ? '' : '/'
   const reduced = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -44,8 +46,8 @@ export default function Navbar() {
   return <>
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${open ? 'bg-surface-950 py-4' : scrolled ? 'md:backdrop-blur-xl bg-surface-950/95 md:bg-surface-950/80 border-b border-foreground/5 py-4' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center gap-6">
-        <a href="#" aria-label="Look Code — início" className="relative z-50 shrink-0 py-2"><BrandLogo className="w-40 lg:w-48" /></a>
-        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-4 lg:gap-8">{links.map(([label,id]) => <a key={id} href={`#${id}`} className="font-body text-sm text-copy-900 hover:text-foreground transition-colors relative group">{label}<span className="absolute -bottom-1 left-0 h-px bg-signal w-0 group-hover:w-full transition-all duration-300" /></a>)}</nav>
+        <a href={homePrefix || "#"} aria-label="Look Code — início" className="relative z-50 shrink-0 py-2"><BrandLogo className="w-40 lg:w-48" /></a>
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-4 lg:gap-8">{links.map(([label,id]) => <a key={id} href={`${homePrefix}#${id}`} className="font-body text-sm text-copy-900 hover:text-foreground transition-colors relative group">{label}<span className="absolute -bottom-1 left-0 h-px bg-signal w-0 group-hover:w-full transition-all duration-300" /></a>)}</nav>
         <div className="hidden lg:block"><MagneticButton className="inline-flex px-6 py-2.5 rounded-full border border-ember text-blue-400 text-sm hover:bg-ember hover:text-white transition-colors whitespace-nowrap">Iniciar um projeto</MagneticButton></div>
         <button ref={toggle} aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="mobile-menu" className="md:hidden z-50 text-copy-700 flex items-center justify-center w-11 h-11 rounded-full border border-foreground/10 bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.08]" onClick={() => setOpen(!open)}>{open ? <X size={21} strokeWidth={1.5}/> : <Menu size={21} strokeWidth={1.5}/>}</button>
       </div>
@@ -63,7 +65,7 @@ export default function Navbar() {
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-copy-900 mb-3">Explore a Look Code</p>
         <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
           {links.map(([label,id]) => <a
-            key={id} href={`#${id}`}
+            key={id} href={`${homePrefix}#${id}`}
             className="mobile-menu-link group flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3 text-copy-500 transition-colors duration-200 hover:bg-foreground/[0.04] hover:text-foreground"
             onClick={() => {setOpen(false); requestAnimationFrame(() => { const section = document.getElementById(id); section?.setAttribute('tabindex','-1'); section?.focus({preventScroll:true}) })}}
           >
