@@ -1,8 +1,8 @@
 import { automationPath, automationFaqs, automationSteps } from './automation.js'
 
-export const systemsPath = '/desenvolvimento-de-sistemas'
-export const appsPath = '/desenvolvimento-de-aplicativos'
-export const paymentsPath = '/integracao-de-pagamentos'
+export const systemsPath = '/desenvolvimento-de-sistemas/'
+export const appsPath = '/desenvolvimento-de-aplicativos/'
+export const paymentsPath = '/integracao-de-pagamentos/'
 
 export const servicePages = [
   {

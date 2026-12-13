@@ -101,7 +101,7 @@ Avaliação inicial: havia título, descrição e idioma, mas o HTML inicial nã
 
 ## Automação de processos com IA
 
-A rota `/automacao-de-processos-com-ia` apresenta a oferta de automação operacional com IA, um cenário ilustrativo de recebimento e organização de solicitações, etapas de implementação, FAQ e contato contextual pelo WhatsApp. O exemplo não representa resultados medidos de cliente. O conteúdo compartilhado do fluxo e FAQ fica em `src/data/automation.js`.
+A rota `/automacao-de-processos-com-ia/` apresenta a oferta de automação operacional com IA, um cenário ilustrativo de recebimento e organização de solicitações, etapas de implementação, FAQ e contato contextual pelo WhatsApp. O exemplo não representa resultados medidos de cliente. O conteúdo compartilhado do fluxo e FAQ fica em `src/data/automation.js`.
 
 A página está ligada aos serviços, ao conteúdo e ao rodapé da home. Os serviços seguem a prioridade IA, sistemas sob medida, aplicativos e integração de pagamentos. A rota participa da pré-renderização, dos metadados e do sitemap, com verificações em `npm run check:seo`. Para publicar pelo GitHub Pages, gere novamente `docs/` com `npm run prepare:pages` e envie as mudanças conforme o fluxo de publicação.
 
@@ -109,11 +109,13 @@ A página está ligada aos serviços, ao conteúdo e ao rodapé da home. Os serv
 
 As quatro ofertas prioritárias têm páginas próprias, com conteúdo, exemplos ilustrativos, FAQ, contato contextual e metadados distintos:
 
-- `/automacao-de-processos-com-ia`
-- `/desenvolvimento-de-sistemas`
-- `/desenvolvimento-de-aplicativos`
-- `/integracao-de-pagamentos`
+- `/automacao-de-processos-com-ia/`
+- `/desenvolvimento-de-sistemas/`
+- `/desenvolvimento-de-aplicativos/`
+- `/integracao-de-pagamentos/`
 
 `src/data/servicePages.js` centraliza o conteúdo comercial e os metadados. `src/pages/ServicePage.jsx` compartilha a estrutura visual acessível das páginas. As rotas e os metadados são derivados desse catálogo para manter a publicação consistente. O fluxo e FAQ de IA continuam em `src/data/automation.js`.
 
 Os cartões de serviços e o rodapé apontam para essas páginas. Cada página também oferece links para as demais soluções. Todas entram no HTML estático e no sitemap; os checks validam as sete rotas, conteúdo de FAQ, exemplos e links entre serviços. Os cenários são exemplos de aplicação, sem métricas ou depoimentos atribuídos a clientes.
+
+As URLs de páginas terminam em `/`, de acordo com os diretórios servidos pelo GitHub Pages. Sitemap, canonical, Open Graph e links internos usam essa versão final para evitar redirecionamentos desnecessários. Os metadados do cliente normalizam caminhos com e sem barra para o mesmo endereço. O relatório do Search Console pode manter erros históricos até o próximo rastreamento; um teste HTTP local não comprova o resultado do Googlebot.

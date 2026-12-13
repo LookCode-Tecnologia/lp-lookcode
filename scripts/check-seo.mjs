@@ -2,7 +2,7 @@ import { servicePages } from '../src/data/servicePages.js'
 import { getContactUrl } from '../src/data/contact.js'
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
-import { seoPages, siteUrl } from '../src/data/seo.js'
+import { seoPages, siteUrl, canonicalPath } from '../src/data/seo.js'
 import { faqs, services } from '../src/data/content.js'
 
 assert.equal(new Set(servicePages.map(page => page.path)).size, servicePages.length, 'Unique service routes')
@@ -12,7 +12,13 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 assert.match(await readFile('dist/robots.txt', 'utf8'), /Allow: \/\n/)
 assert.ok((await readFile('dist/robots.txt', 'utf8')).includes(`${siteUrl}/sitemap.xml`))
 for (const [path, page] of Object.entries(seoPages)) {
-  const html = await readFile(`dist${path === '/' ? '' : path}/index.html`, 'utf8')
+  assert.ok(path.endsWith('/'), `${path}: canonical uses the final GitHub Pages URL`)
+  assert.equal(canonicalPath(path), path)
+  assert.equal(canonicalPath(path.slice(0, -1)), path, 'Bare and directory routes select the same metadata')
+  const html = await readFile(`dist${path}index.html`, 'utf8')
+  for (const otherPath of Object.keys(seoPages).filter(value => value !== '/')) {
+    assert.ok(!html.includes(`href="${otherPath.slice(0, -1)}"`), `${path}: avoid linking to redirecting URLs`)
+  }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: one main heading`)
   assert.equal((html.match(/<title>/g) || []).length, 1, `${path}: one title`)
   assert.ok(html.includes(`<title>${page.title}</title>`))

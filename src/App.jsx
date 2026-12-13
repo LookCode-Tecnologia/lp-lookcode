@@ -68,8 +68,8 @@ export default function App() {
         {servicePages.map(service => (
           <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />
         ))}
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/privacy-policy/" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service/" element={<TermsOfService />} />
       </Routes>
     </>
   )

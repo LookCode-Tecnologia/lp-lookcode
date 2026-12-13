@@ -46,9 +46,10 @@ for (const [path, page] of Object.entries(seoPages)) {
   const html = template
     .replace(/<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(page.description)}" />`)
+    .replace(/^[ \t]+$/gm, '')
     .replace('</head>', `${metadata}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`)
-  const directory = path === '/' ? 'dist' : `dist${path}`
+  const directory = `dist${path}`
   await mkdir(directory, { recursive: true })
   await writeFile(`${directory}/index.html`, html)
   console.log(`Prerendered ${path}`)

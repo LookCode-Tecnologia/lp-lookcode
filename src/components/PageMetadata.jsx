@@ -1,6 +1,6 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
-import { seoPages, siteUrl } from '../data/seo.js'
+import { seoPages, siteUrl, canonicalPath } from '../data/seo.js'
 
 function setMeta(attribute, key, value) {
   let element = document.querySelector(`meta[${attribute}="${key}"]`)
@@ -15,11 +15,12 @@ function setMeta(attribute, key, value) {
 export default function PageMetadata() {
   const { pathname } = useLocation()
   React.useEffect(() => {
-    const page = seoPages[pathname.replace(/\/$/, '') || '/']
+    const path = canonicalPath(pathname)
+    const page = seoPages[path]
     if (!page) return
     document.title = page.title
     setMeta('name', 'description', page.description)
-    const url = siteUrl + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))
+    const url = siteUrl + path
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) {
       canonical = document.createElement('link')

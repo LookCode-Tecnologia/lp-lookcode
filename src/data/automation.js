@@ -1,4 +1,4 @@
-export const automationPath = '/automacao-de-processos-com-ia'
+export const automationPath = '/automacao-de-processos-com-ia/'
 
 export const automationSteps = [
   { title: 'Receber', description: 'Uma solicitação chega por e-mail, mensagem ou documento, nos canais definidos para o projeto.' },
