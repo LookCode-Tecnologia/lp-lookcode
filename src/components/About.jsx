@@ -51,7 +51,7 @@ const About = () => {
             </h2>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
               Somos uma empresa especializada em desenvolvimento de soluções tecnológicas sob medida.
-              Com anos de experiência no mercado, oferecemos expertise em sistemas complexos para diversos segmentos.
+              Desenvolvemos sistemas complexos para diversos segmentos.
             </p>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
               Nossa missão é transformar desafios em oportunidades através da tecnologia,

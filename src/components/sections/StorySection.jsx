@@ -6,7 +6,7 @@ export default function StorySection() {
       num: "01",
       title: "Seu negócio merece mais do que soluções genéricas.",
       p1: "Sistemas desconectados, processos manuais e ferramentas que não acompanham o crescimento tornam o dia a dia mais difícil do que deveria ser.",
-      p2: "Desde 2014, a Look Code transforma desafios de negócio em soluções tecnológicas. Entendemos sua operação para construir o que faz diferença.",
+      p2: "A Look Code transforma desafios de negócio em soluções tecnológicas. Entendemos sua operação para construir o que faz diferença.",
       align: "left",
     },
     {

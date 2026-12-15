@@ -37,11 +37,7 @@ const Hero = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-white border-opacity-20">
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">10+</div>
-              <div className="text-blue-100">Anos de Experiência</div>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-20 pt-12 border-t border-white border-opacity-20">
             <div className="text-center">
               <div className="text-4xl md:text-5xl font-bold mb-2">200+</div>
               <div className="text-blue-100">Projetos Entregues</div>

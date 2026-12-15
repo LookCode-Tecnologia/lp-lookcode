@@ -20,7 +20,7 @@ const Footer = () => {
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
               Especialistas em desenvolvimento de sistemas, telecom, CRM, e-commerce e integrações.
-              Transformando ideias em soluções tecnológicas desde 2014.
+              Transformando ideias em soluções tecnológicas.
             </p>
             <button
               onClick={handleWhatsAppClick}
