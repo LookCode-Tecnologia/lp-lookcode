@@ -85,7 +85,7 @@ export default function GsapFlipCard({
 
   const syncScrollState = (progress: number) => {
     if (!scrollProgress) return
-    // First 10% opens the collection; each product then owns a 30% reading interval.
+    // First 10% opens the collection; the remaining progress is divided equally between products.
     const step = progress < 0.1 ? 0 : Math.min(items.length, Math.floor((progress - 0.1) / (0.9 / items.length)) + 1)
     if (previousScrollStep.current === step) return
     previousScrollStep.current = step
@@ -125,7 +125,7 @@ export default function GsapFlipCard({
       className={`product-flip ${className}`}
       data-open={expanded}
       data-scroll={Boolean(scrollProgress)}
-      style={{ '--product-radius': `${rounded}px`, '--stack-rotation': `${stackRotation}deg` } as CSSProperties}
+      style={{ '--rail-count': Math.max(1, items.length - 1), '--product-radius': `${rounded}px`, '--stack-rotation': `${stackRotation}deg` } as CSSProperties}
       onKeyDown={event => {
         // Keyboard navigation stays inside this gallery.
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
@@ -159,7 +159,7 @@ export default function GsapFlipCard({
               {item.features?.map(feature => <li key={feature} className="flex items-center gap-3"><span className="h-1 w-1 shrink-0 rounded-full bg-signal" aria-hidden="true" />{feature}</li>)}
             </ul>
             <p key={item.id ?? activeIndex} ref={captionRef} className="product-flip-caption mt-7 text-sm leading-relaxed text-copy-900">{item.caption}</p>
-          </> : <p className="mt-7 font-mono text-xs leading-relaxed text-copy-900">{scrollProgress ? 'Continue rolando para conhecer os três produtos.' : 'Clique nas capas para abrir a coleção.'}</p>}
+          </> : <p className="mt-7 font-mono text-xs leading-relaxed text-copy-900">{scrollProgress ? `Continue rolando para conhecer os ${items.length} produtos.` : 'Clique nas capas para abrir a coleção.'}</p>}
           <div className={expanded ? 'mt-7' : 'mt-7 flex flex-wrap gap-x-5 gap-y-2'}>
             {items.map((product, index) => <a key={product.id ?? index} href={product.href} target="_blank" rel="noopener noreferrer" hidden={expanded && index !== activeIndex} className={expanded ? 'product-access inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-signal px-6 text-sm font-semibold text-ink-950 transition-colors hover:bg-secondary/90' : 'inline-flex min-h-11 items-center gap-1 text-sm text-copy-700 underline decoration-foreground/20 underline-offset-4 hover:text-signal'}>
               {expanded ? 'Acessar produto' : product.title}<ArrowUpRight size={expanded ? 18 : 14} aria-hidden="true" /><span className="sr-only">{expanded ? `: ${product.title}, abre em nova aba` : ', abre em nova aba'}</span>

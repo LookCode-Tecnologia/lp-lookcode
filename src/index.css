@@ -200,7 +200,7 @@ html:not(.is-hydrated) #root [style*="opacity:0"] {
 .product-flip-stage { position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; column-gap: 32px; min-height: 620px; }
 .product-flip-copy { position: relative; z-index: 5; grid-column: 2; padding-block: 28px; min-width: 0; }
 .product-flip[data-open="false"] .product-flip-copy { grid-column: 1 / 3; max-width: 340px; }
-.product-flip-card { position: absolute; left: 0; top: calc(50% - 144px + var(--rail-slot) * 160px); width: 108px; height: 135px; border: 1px solid var(--product-border); border-radius: calc(var(--product-radius) * .6); background: var(--product-panel); padding: 0; box-shadow: var(--product-card-shadow); z-index: 2; touch-action: manipulation; }
+.product-flip-card { position: absolute; left: 0; top: calc(50% - (var(--rail-count) * 160px - 25px) / 2 + var(--rail-slot) * 160px); width: 108px; height: 135px; border: 1px solid var(--product-border); border-radius: calc(var(--product-radius) * .6); background: var(--product-panel); padding: 0; box-shadow: var(--product-card-shadow); z-index: 2; touch-action: manipulation; }
 .product-flip-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
 .product-flip-card[data-hero="true"] { left: 57%; top: 50%; transform: translateY(-50%); width: 43%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--product-radius); z-index: 3; }
 .product-flip[data-open="false"] .product-flip-card { left: calc(58% + var(--slot) * 10px); top: calc(50% + var(--slot) * 10px); width: 29%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--product-radius); transform: translateY(-50%) rotate(calc(var(--slot) * var(--stack-rotation))); z-index: calc(4 - var(--slot)); }
@@ -241,4 +241,12 @@ html:not(.is-hydrated) #root [style*="opacity:0"] {
  .product-flip .product-flip-card[data-hero="true"] { grid-column: 1 / -1; grid-row: 1; max-width: 400px; justify-self: center; margin-bottom: 0; }
  .product-flip .product-flip-card:not([data-hero="true"]) .product-thumb-label { display: block; top: calc(100% + 8px); font-size: 12px; }
  .product-flip-caption { min-height: 0; }
+}
+
+/* Fit the thumbnail rail to the available height as the product collection grows. */
+.product-flip[data-scroll="true"][data-open="true"] .product-flip-card:not([data-hero="true"]) {
+ top: calc(50% - var(--product-stage-height) / 2 + var(--rail-slot) * var(--product-stage-height) / var(--rail-count));
+ width: min(88px, calc((var(--product-stage-height) / var(--rail-count) - 40px) * .8));
+ height: auto;
+ aspect-ratio: 4 / 5;
 }

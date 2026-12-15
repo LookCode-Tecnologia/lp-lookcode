@@ -38,6 +38,17 @@ const products: GsapFlipCardItem[] = [
     features: ['Ordens de serviço', 'Agenda da equipe', 'Controle financeiro'],
     href: 'https://oficina.lookcode.com.br/login',
   },
+  {
+    id: 'prato-do-vizinho',
+    title: 'Prato do Vizinho',
+    meta: 'Comida caseira na vizinhança',
+    image: '/products/prato-do-vizinho.svg',
+    alt: 'Capa ilustrada do Prato do Vizinho com um prato de comida e casas da vizinhança',
+    description: 'Conecte quem cozinha a quem mora perto. Uma plataforma para conhecer cardápios, pedir comida caseira e organizar as entregas no condomínio.',
+    caption: 'Da cozinha do vizinho para a sua mesa.',
+    features: ['Cardápios das lojas', 'Pagamento por Pix', 'Entregas por dia e horário'],
+    href: 'https://pratodovizinho.lookcode.com.br/',
+  },
 ]
 
 export default function ProductsSection({ presentationEnabled = true }: { presentationEnabled?: boolean }) {
@@ -55,7 +66,7 @@ export default function ProductsSection({ presentationEnabled = true }: { presen
     window.scrollTo({ top: start + travel * progress, behavior: 'instant' })
   }
   return (
-    <section ref={sectionRef} id="products" aria-labelledby="products-heading" data-scroll={canPin} className="products-section bg-surface-900">
+    <section ref={sectionRef} id="products" aria-labelledby="products-heading" data-scroll={canPin} style={canPin ? { height: `${(products.length + 1) * 100}svh` } : undefined} className="products-section bg-surface-900">
       <div className="products-sticky">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="products-heading mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
@@ -63,14 +74,14 @@ export default function ProductsSection({ presentationEnabled = true }: { presen
             <p className="mb-4 font-mono text-xs uppercase tracking-widest text-signal">Produtos Look Code</p>
             <h2 id="products-heading" className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">Nossas ideias.<br /><span className="text-copy-900">No seu dia a dia.</span></h2>
           </div>
-          <p className="max-w-sm text-base leading-relaxed text-copy-700">Da vida financeira ao campo e à oficina. Conheça os produtos que já fazem parte do nosso ecossistema.</p>
+          <p className="max-w-sm text-base leading-relaxed text-copy-700">Das finanças à vizinhança, passando pelo campo e pela oficina. Conheça os produtos que já fazem parte do nosso ecossistema.</p>
         </div>
-        {canPin ? <GsapFlipCard items={products} title="Tecnologia que já saiu do papel." description="Três produtos, diferentes rotinas e o mesmo cuidado em transformar uma necessidade em uma solução simples de usar." stackRotation={-5} scrollProgress={scrollYProgress} onNavigate={navigateTo} /> : (
+        {canPin ? <GsapFlipCard items={products} title="Tecnologia que já saiu do papel." description="Produtos para diferentes rotinas e o mesmo cuidado em transformar uma necessidade em uma solução simples de usar." stackRotation={-5} scrollProgress={scrollYProgress} onNavigate={navigateTo} /> : (
           <div className="products-static-grid">
             {products.map((product, index) => <article key={product.id} className="product-static">
               <img src={product.image} alt={product.alt} width="640" height="800" loading="lazy" decoding="async" className="product-static-cover" />
               <div className="product-static-copy">
-                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-signal">{String(index + 1).padStart(2, '0')} / 03 · {product.meta}</p>
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-signal">{String(index + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')} · {product.meta}</p>
                 <h3 className="mb-4 font-display text-3xl font-medium tracking-tight">{product.title}</h3>
                 <p className="text-base leading-relaxed text-copy-700">{product.description}</p>
                 <ul className="my-6 flex flex-col gap-3 text-sm text-copy-700">{product.features?.map(feature => <li key={feature} className="flex items-center gap-3"><span className="h-1 w-1 shrink-0 rounded-full bg-signal" aria-hidden="true" />{feature}</li>)}</ul>
